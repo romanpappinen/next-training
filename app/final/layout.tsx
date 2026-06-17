@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import styles from "./final.module.css";
 
 const links = [
   { href: "/final", label: "Home" },
@@ -13,35 +14,31 @@ const links = [
 function FinalNav() {
   const pathname = usePathname();
   return (
-    <nav className="border-b border-zinc-200 px-6">
-      <ul className="flex items-center gap-1 max-w-2xl mx-auto">
-        <li className="mr-4">
-          <span className="text-sm font-medium text-zinc-900">Final Project</span>
-        </li>
-        {links.map(({ href, label }) => (
-          <li key={href}>
-            <Link
-              href={href}
-              className={`block px-3 py-4 text-sm border-b-2 transition-colors ${
-                pathname === href
-                  ? "border-zinc-900 text-zinc-900"
-                  : "border-transparent text-zinc-500 hover:text-zinc-900"
-              }`}
-            >
-              {label}
-            </Link>
+      <nav className={styles.nav}>
+        <ul className={styles.navInner}>
+          <li>
+            <span className={styles.navBrand}>Final Project</span>
           </li>
-        ))}
-      </ul>
-    </nav>
+          {links.map(({ href, label }) => (
+              <li key={href}>
+                <Link
+                    href={href}
+                    className={`${styles.navLink} ${pathname === href ? styles.navLinkActive : ""}`}
+                >
+                  {label}
+                </Link>
+              </li>
+          ))}
+        </ul>
+      </nav>
   );
 }
 
 export default function FinalLayout({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <FinalNav />
-      {children}
-    </>
+      <>
+        <FinalNav />
+        {children}
+      </>
   );
 }

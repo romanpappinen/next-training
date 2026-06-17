@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "../final.module.css";
 
 type CalcState = {
   display: string;
@@ -86,47 +87,42 @@ export default function CalculatorPage() {
     return Number.isInteger(n) ? String(n) : String(parseFloat(n.toFixed(9)));
   };
 
-  const btnBase =
-    "flex items-center justify-center rounded-xl text-lg py-4 cursor-pointer select-none transition-all active:scale-95";
-
   return (
-    <main className="max-w-sm mx-auto px-6 py-12">
-      <h1 className="text-2xl font-medium mb-6">Calculator</h1>
+      <main className={styles.page}>
+        <h1 className={styles.h1}>Calculator</h1>
 
-      <div className="bg-zinc-50 border border-zinc-200 rounded-2xl overflow-hidden">
-        <div className="px-5 py-4 text-right">
-          <p className="text-zinc-400 text-sm min-h-[20px]">{expr}</p>
-          <p className="text-4xl font-medium tracking-tight break-all">{fmt(state.display)}</p>
-        </div>
+        <div className={styles.calcWrap}>
+          <div className={styles.calcDisplay}>
+            <p className={styles.calcExpr}>{expr}</p>
+            <p className={styles.calcValue}>{fmt(state.display)}</p>
+          </div>
 
-        <div className="grid grid-cols-4 gap-px bg-zinc-200">
-          {[
-            { label: "AC", fn: handleAC, style: "bg-zinc-100 text-zinc-700" },
-            { label: "+/−", fn: handleSign, style: "bg-zinc-100 text-zinc-700" },
-            { label: "%", fn: handlePct, style: "bg-zinc-100 text-zinc-700" },
-            { label: "÷", fn: () => handleOp("÷"), style: "bg-white text-blue-600" },
-            { label: "7", fn: () => handleNum("7"), style: "bg-white" },
-            { label: "8", fn: () => handleNum("8"), style: "bg-white" },
-            { label: "9", fn: () => handleNum("9"), style: "bg-white" },
-            { label: "×", fn: () => handleOp("×"), style: "bg-white text-blue-600" },
-            { label: "4", fn: () => handleNum("4"), style: "bg-white" },
-            { label: "5", fn: () => handleNum("5"), style: "bg-white" },
-            { label: "6", fn: () => handleNum("6"), style: "bg-white" },
-            { label: "−", fn: () => handleOp("−"), style: "bg-white text-blue-600" },
-            { label: "1", fn: () => handleNum("1"), style: "bg-white" },
-            { label: "2", fn: () => handleNum("2"), style: "bg-white" },
-            { label: "3", fn: () => handleNum("3"), style: "bg-white" },
-            { label: "+", fn: () => handleOp("+"), style: "bg-white text-blue-600" },
-            { label: "0", fn: () => handleNum("0"), style: "bg-white col-span-2 justify-start pl-6" },
-            { label: ".", fn: handleDot, style: "bg-white" },
-            { label: "=", fn: handleEq, style: "bg-zinc-900 text-white" },
-          ].map(({ label, fn, style }) => (
-            <button key={label} onClick={fn} className={`${btnBase} ${style}`}>
-              {label}
-            </button>
-          ))}
+          <div className={styles.calcGrid}>
+            <button onClick={handleAC} className={`${styles.calcBtn} ${styles.calcBtnGray}`}>AC</button>
+            <button onClick={handleSign} className={`${styles.calcBtn} ${styles.calcBtnGray}`}>+/−</button>
+            <button onClick={handlePct} className={`${styles.calcBtn} ${styles.calcBtnGray}`}>%</button>
+            <button onClick={() => handleOp("÷")} className={`${styles.calcBtn} ${styles.calcBtnOp}`}>÷</button>
+
+            <button onClick={() => handleNum("7")} className={styles.calcBtn}>7</button>
+            <button onClick={() => handleNum("8")} className={styles.calcBtn}>8</button>
+            <button onClick={() => handleNum("9")} className={styles.calcBtn}>9</button>
+            <button onClick={() => handleOp("×")} className={`${styles.calcBtn} ${styles.calcBtnOp}`}>×</button>
+
+            <button onClick={() => handleNum("4")} className={styles.calcBtn}>4</button>
+            <button onClick={() => handleNum("5")} className={styles.calcBtn}>5</button>
+            <button onClick={() => handleNum("6")} className={styles.calcBtn}>6</button>
+            <button onClick={() => handleOp("−")} className={`${styles.calcBtn} ${styles.calcBtnOp}`}>−</button>
+
+            <button onClick={() => handleNum("1")} className={styles.calcBtn}>1</button>
+            <button onClick={() => handleNum("2")} className={styles.calcBtn}>2</button>
+            <button onClick={() => handleNum("3")} className={styles.calcBtn}>3</button>
+            <button onClick={() => handleOp("+")} className={`${styles.calcBtn} ${styles.calcBtnOp}`}>+</button>
+
+            <button onClick={() => handleNum("0")} className={`${styles.calcBtn} ${styles.calcBtnWide}`}>0</button>
+            <button onClick={handleDot} className={styles.calcBtn}>.</button>
+            <button onClick={handleEq} className={`${styles.calcBtn} ${styles.calcBtnEq}`}>=</button>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
   );
 }

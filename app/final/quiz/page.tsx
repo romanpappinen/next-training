@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "../final.module.css";
 
 type Question = {
   text: string;
@@ -45,88 +46,57 @@ export default function QuizPage() {
     setSubmitted(false);
   }
 
-  const score = submitted
-    ? questions.filter((q, i) => answers[i] === q.correct).length
-    : 0;
+  const score = submitted ? questions.filter((q, i) => answers[i] === q.correct).length : 0;
   const allAnswered = answers.every((a) => a !== null);
 
   return (
-    <main className="max-w-2xl mx-auto px-6 py-12">
-      <h1 className="text-2xl font-medium mb-2">Next.js knowledge quiz</h1>
-      <p className="text-zinc-500 text-sm mb-8">
-        Three questions. Pick one answer each, then submit.
-      </p>
+      <main className={styles.page}>
+        <h1 className={styles.h1}>Next.js knowledge quiz</h1>
+        <p className={styles.muted}>Three questions. Pick one answer each, then submit.</p>
 
-      <div className="space-y-8">
         {questions.map((q, qi) => (
-          <div key={qi}>
-            <p className="font-medium mb-3 leading-snug">
-              {qi + 1}. {q.text}
-            </p>
-            <div className="space-y-2">
-              {q.options.map((opt, oi) => {
-                const isSelected = answers[qi] === oi;
-                const isCorrect = submitted && oi === q.correct;
-                const isWrong = submitted && isSelected && oi !== q.correct;
+            <div key={qi} className={styles.question}>
+              <p className={styles.questionText}>{qi + 1}. {q.text}</p>
+              <div className={styles.options}>
+                {q.options.map((opt, oi) => {
+                  const isSelected = answers[qi] === oi;
+                  const isCorrect = submitted && oi === q.correct;
+                  const isWrong = submitted && isSelected && oi !== q.correct;
 
-                let cls =
-                  "flex items-center gap-3 px-4 py-3 rounded-xl border text-sm cursor-pointer transition-colors ";
-                if (isCorrect) cls += "border-green-400 bg-green-50 text-green-800";
-                else if (isWrong) cls += "border-red-400 bg-red-50 text-red-800";
-                else if (isSelected) cls += "border-blue-400 bg-blue-50 text-blue-800";
-                else cls += "border-zinc-200 hover:bg-zinc-50";
+                  const cls = [
+                    styles.option,
+                    isCorrect ? styles.optionCorrect : "",
+                    isWrong ? styles.optionWrong : "",
+                    !isCorrect && !isWrong && isSelected ? styles.optionSelected : "",
+                  ].join(" ");
 
-                return (
-                  <div key={oi} onClick={() => pick(qi, oi)} className={cls}>
-                    <span className="w-5 h-5 rounded-full border flex items-center justify-center flex-shrink-0 text-xs">
-                      {isCorrect ? "✓" : isWrong ? "✗" : ""}
-                    </span>
-                    {opt}
-                  </div>
-                );
-              })}
+                  return (
+                      <div key={oi} onClick={() => pick(qi, oi)} className={cls}>
+                  <span className={styles.optionDot}>
+                    {isCorrect ? "✓" : isWrong ? "✗" : ""}
+                  </span>
+                        {opt}
+                      </div>
+                  );
+                })}
+              </div>
             </div>
-          </div>
         ))}
-      </div>
 
-      {submitted && (
-        <div
-          className={`mt-8 p-4 rounded-xl border text-sm ${
-            score === 3
-              ? "bg-green-50 border-green-300 text-green-800"
-              : score >= 2
-              ? "bg-amber-50 border-amber-300 text-amber-800"
-              : "bg-red-50 border-red-300 text-red-800"
-          }`}
-        >
-          <strong>{score} / 3 correct.</strong>{" "}
-          {score === 3
-            ? "Perfect score!"
-            : score === 2
-            ? "Almost there — one slip."
-            : "Review the material and try again."}
-        </div>
-      )}
-
-      <div className="mt-6">
-        {submitted ? (
-          <button
-            onClick={reset}
-            className="px-6 py-2.5 bg-zinc-900 text-white rounded-xl text-sm font-medium hover:opacity-85 transition-opacity"
-          >
-            Try again
-          </button>
-        ) : (
-          <button
-            onClick={() => setSubmitted(true)}
-            disabled={!allAnswered}
-            className="px-6 py-2.5 bg-zinc-900 text-white rounded-xl text-sm font-medium disabled:opacity-40 disabled:cursor-not-allowed hover:opacity-85 transition-opacity"
-          >
-            Submit answers
-          </button>
+        {submitted && (
+            <div className={`${styles.resultBox} ${score === 3 ? styles.resultGood : score >= 2 ? styles.resultOk : styles.resultBad}`}>
+              <strong>{score} / 3 correct.</strong>{" "}
+              {score === 3 ? "Perfect score!" : score === 2 ? "Almost there — one slip." : "Review the material and try again."}
+            </div>
         )}
-      </div>
-    </main>
+
+        <button
+            onClick={submitted ? reset : () => setSubmitted(true)}
+            disabled={!submitted && !allAnswered}
+            className={styles.btn}
+        >
+          {submitted ? "Try again" : "Submit answers"}
+        </button>
+      </main>
   );
 }

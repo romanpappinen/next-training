@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Course Project
 
-## Getting Started
+A hands-on learning project built during a Next.js course. The goal was to explore the core concepts of modern web development with Next.js, React, and TypeScript — from routing and data fetching to styling, testing, and deployment.
 
-First, run the development server:
+## What's inside
+
+### Core concepts covered
+
+- **App Router** — file-based routing with layouts, nested routes, and route groups
+- **Rendering strategies** — Static (SSG), Server-Side (SSR), and Incremental Static Regeneration (ISR) using `fetch` with `cache` and `revalidate` options
+- **Client components** — `"use client"`, `useState`, `useEffect`, `useContext`
+- **API Routes** — custom endpoints under `app/api/` handling GET and POST requests
+- **Styling** — CSS Modules, Tailwind CSS, inline styles, and global stylesheets
+- **Image optimization** — Next.js `<Image />` component
+- **Script loading** — Next.js `<Script />` component with `strategy="afterInteractive"`
+- **Context API** — global theme state with `ThemeProvider` and `useTheme`
+
+### Pages
+
+| Route | Description |
+|---|---|
+| `/` | Home — component showcase with theme toggle |
+| `/about` | About page |
+| `/blog` | Blog with ISR (revalidates every 10s) |
+| `/blog/post` | Nested blog route |
+| `/pages` | Posts list with ISR |
+| `/hybrid` | Hybrid page mixing ISR and SSR |
+| `/profile` | Profile page |
+| `/final` | Final project home |
+| `/final/calculator` | Calculator app built with `useState` |
+| `/final/editor` | Text editor with live stats and transformations |
+| `/final/quiz` | Multiple-choice quiz with score feedback |
+
+### API Routes
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/api/contact` | POST | Contact form handler |
+| `/api/profile` | GET | Returns profile data |
+| `/api/users` | GET, POST | List and create users |
+| `/api/users/[id]` | GET | Get user by ID |
+| `/api/product/[id]` | GET | Get product by ID |
+
+### Testing
+
+- **Jest** + **React Testing Library** — unit tests for utility functions and components
+- **Playwright** — end-to-end tests for page rendering and navigation
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# Run unit tests
+npm test
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Run E2E tests
+npm run test:e2e
+```
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
+- [Next.js 15](https://nextjs.org) — React framework
+- [React 19](https://react.dev) — UI library
+- [TypeScript](https://www.typescriptlang.org) — type safety
+- [Tailwind CSS](https://tailwindcss.com) — utility-first styling
+- [Jest](https://jestjs.io) + [React Testing Library](https://testing-library.com) — unit testing
+- [Playwright](https://playwright.dev) — end-to-end testing
+- [Vercel](https://vercel.com) — deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deployed on Vercel via GitHub integration. Every push to `main` triggers an automatic deployment.
